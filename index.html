@@ -4,19 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pasme! Lab</title>
-<meta name="description" content="Pasme! Lab: mentoria e assessoria para creators. Curadoria de perto, do briefing ao relatório final.">
+<meta name="description" content="Pasme! Lab: laboratório de criação de conteúdo. Mentorias, consultoria, assessoria e materiais pra creators e empreendedores.">
 <meta name="theme-color" content="#460407">
 <link rel="icon" href="logo-h.png">
-<style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,500..700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: letreiro → abertura bordô com as duas portas → curadoria e números em preto → squad em creme com filtro por nicho e cards compactos → entrar no squad → mentoria em bordô → contato em preto → letreiro
-   Paleta do logo: bordô, creme, estrela laranja, verde dos olhos e rosa queimado do focinho. Títulos em Fredoka larga com filtro de borda irregular arredondada (substitui a Nersans). Visual único, não troca com o tema do sistema. */
 :root{
   --ink:#131011;
-  --ink-2:#1c1718;
   --wine:#460407;
   --wine-2:#5a111a;
   --wine-3:#2e0204;
@@ -24,495 +20,109 @@
   --cream-2:#ece4d9;
   --orange:#f39330;
   --rose:#d99a94;
-  --green:#66784a;
   --muted-d:#c9b8b4;
   --muted-l:#6b4c48;
   --line-l:#dccfc2;
   --f-display:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
   --f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:18px;
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--cream);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wine-3)}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:10px}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .disp{font-family:var(--f-display);font-weight:700;font-stretch:112%;text-transform:uppercase;letter-spacing:.01em;line-height:1}
 .worn{filter:url(#worn)}
-.worn-s{filter:url(#worn-s)}
-.num{font-variant-numeric:tabular-nums}
-.kicker{display:block;font-family:var(--f-body);text-transform:none;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--orange);margin:0 0 12px}
-
-/* letreiro */
-.ticker{background:var(--wine-3);color:var(--cream);overflow:hidden;white-space:nowrap;font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.ticker .run{display:inline-flex;gap:22px;padding-block:7px;animation:tick 52s linear infinite}
-.ticker .run span{display:inline-flex;align-items:center;gap:22px}
-.ticker .run span::after{content:"★";font-size:11px;color:var(--orange)}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* topo */
-.top{background:var(--wine)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.logo{display:block;line-height:0}
-.logo img{height:64px;width:auto;max-width:100%}
-.top nav{display:flex;gap:24px;font-weight:600;font-size:15px}
-.top nav a{text-decoration:none;color:var(--muted-d)}
-.top nav a:hover{color:var(--cream)}
 
 /* abertura */
-.hero{position:relative;overflow:hidden;background:var(--wine);isolation:isolate}
-.hero .tex{position:absolute;z-index:-1;fill:var(--wine-2)}
+.hero{position:relative;overflow:hidden;background:var(--wine);color:var(--cream);isolation:isolate}
 .sky{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.sky svg{position:absolute;fill:var(--rose);opacity:.3}
-.hero .wrap{padding-block:64px 80px;display:grid;gap:28px;justify-items:start}
-.hero h1{margin:0;font-size:clamp(46px,8.2vw,110px);color:var(--cream);max-width:15ch;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--orange)}
-.hero .lede{margin:0;max-width:52ch;font-size:clamp(17px,1.7vw,20px);color:var(--cream-2)}
-.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(680px,100%);margin-top:8px}
-.door{display:grid;gap:6px;text-decoration:none;padding:18px 20px;border-radius:var(--r);background:var(--cream);color:var(--wine);transition:transform .15s ease}
-.door:hover{transform:translateY(-2px)}
-.door small{font-size:13px;font-weight:600;color:var(--muted-l)}
-.door b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;line-height:1.1;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.door b::after{content:"★";color:var(--orange);font-size:16px}
-.door.out{background:transparent;border:2px solid var(--cream);color:var(--cream)}
-.door.out small{color:var(--muted-d)}
+.sky svg{position:absolute;fill:var(--rose);opacity:.28}
+.hero .wrap{padding-top:max(28px,env(safe-area-inset-top,0px));padding-bottom:72px}
+.logo{display:inline-block;line-height:0;margin-bottom:56px}
+.logo img{height:60px;width:auto}
+.kicker{display:block;font-weight:600;font-size:17px;color:var(--orange);margin:0 0 14px}
+.hero h1{margin:0;font-size:clamp(40px,7.4vw,92px);max-width:14ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--orange);white-space:nowrap}
+.hero p{margin:24px 0 0;font-size:clamp(17px,2.2vw,21px);color:var(--muted-d);max-width:34ch}
 
-/* curadoria */
-.care{background:var(--ink)}
-.care .wrap{padding-block:72px;display:grid;gap:40px}
-.care h2{margin:0;font-size:clamp(30px,4.6vw,56px);color:var(--cream);max-width:20ch}
-.care h2 em{font-style:normal;color:var(--rose)}
-.care-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.care-grid div{display:grid;gap:10px;align-content:start}
-.care-grid svg{width:26px;height:26px;fill:var(--orange)}
-.care-grid b{font-family:var(--f-display);text-transform:uppercase;font-size:17px;line-height:1.2;color:var(--cream)}
-.care-grid p{margin:0;color:var(--muted-d);font-size:15.5px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #352b2c;border-bottom:1px solid #352b2c;margin:0}
-.stats div{padding:24px 20px;display:grid;gap:4px;border-left:1px solid #352b2c;min-width:0}
-.stats div:first-child{border-left:0;padding-left:0}
-.stats dd{margin:0;order:-1;font-family:var(--f-display);font-weight:700;font-size:clamp(26px,3.2vw,42px);line-height:1;color:var(--orange);white-space:nowrap}
-.stats dt{font-size:14px;color:var(--muted-d)}
+/* links */
+.links{padding-block:64px 80px;flex:1}
+.links .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.group h2{margin:0 0 20px;font-size:28px;color:var(--wine)}
+.group ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:#fff;border:1.5px solid var(--line-l);border-radius:18px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--orange);transform:translateY(-2px)}
+.card strong{display:block;font-weight:600;font-size:17px;line-height:1.3;color:var(--ink)}
+.card span{display:block;font-size:14px;color:var(--muted-l);margin-top:2px}
+.card .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--wine-3);font-weight:700;font-size:18px;margin:0}
 
-/* squad */
-.squad{background:var(--cream);color:var(--ink)}
-.squad .wrap{padding-block:72px;display:grid;gap:28px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
-.sec-head h2{margin:0;font-size:clamp(34px,5.4vw,68px);color:var(--wine)}
-.sec-head p{margin:0;max-width:44ch;color:var(--muted-l);font-size:15.5px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding-block:8px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:2px solid var(--wine);background:transparent;color:var(--wine);font:600 14px var(--f-body);padding:7px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.chip:hover{background:rgba(70,4,7,.06)}
-.chip[aria-pressed="true"]{background:var(--wine);color:var(--cream)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{display:grid;gap:12px;align-content:start;min-width:0}
-.photo{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:20px;background:linear-gradient(165deg,#5a111a,#2a0204);display:grid;place-items:center;overflow:hidden;isolation:isolate}
-.photo svg{position:absolute;width:70%;fill:#6a1a22;z-index:-1}
-.photo span{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,4.4vw,58px);color:var(--cream)}
-.photo .niche{position:absolute;left:10px;right:10px;bottom:10px;font-size:12px;font-weight:700;color:var(--wine);background:var(--cream);box-shadow:2px 2px 0 var(--orange);padding:5px 10px;border-radius:12px;justify-self:start;width:max-content;max-width:calc(100% - 20px);line-height:1.3}
-.c-txt{display:grid;gap:2px;min-width:0}
-.c-txt h3{margin:0;font-size:21px;color:var(--wine)}
-.c-txt a{font-size:14px;font-weight:600;color:var(--muted-l);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.c-txt a:hover{color:var(--wine);text-decoration:underline}
-.c-meta{display:grid;gap:10px;padding-top:10px;border-top:1.5px solid var(--line-l)}
-.nets{display:flex;gap:5px;flex-wrap:wrap}
-.nets button{font:700 11.5px var(--f-body);letter-spacing:.03em;padding:4px 10px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer}
-.nets button:hover{background:rgba(70,4,7,.07)}
-.nets button[aria-pressed="true"]{background:var(--wine);color:var(--cream)}
-.figs{display:grid;gap:2px;min-height:72px;align-content:start}
-.figs b{font-family:var(--f-display);font-stretch:112%;font-weight:700;font-size:17px;color:var(--wine)}
-.figs span{font-size:12.5px;color:var(--muted-l)}
-.figs a{font-size:13px;font-weight:600;color:var(--wine)}
-.figs a.ver{margin-top:6px;justify-self:start;text-decoration:none;border-bottom:1.5px solid var(--orange);line-height:1.3}
-.figs a.ver:hover{color:var(--ink);border-bottom-color:var(--wine)}
-.empty{grid-column:1/-1;padding:40px 16px;text-align:center;color:var(--muted-l)}
-.join-squad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:24px;padding:32px;border-radius:24px;background:var(--wine);color:var(--cream);position:relative;overflow:hidden;isolation:isolate}
-.join-squad svg{position:absolute;width:280px;right:-70px;top:-80px;fill:var(--wine-2);z-index:-1;transform:rotate(14deg)}
-.join-squad h3{margin:0;font-size:clamp(26px,3.4vw,40px);color:var(--cream)}
-.join-squad p{margin:0 0 18px;color:var(--cream-2);font-size:16px}
+/* rodapé */
+footer{background:var(--ink);color:var(--muted-d);font-size:14px}
+footer .wrap{padding-block:22px;padding-bottom:max(22px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-.cta{display:inline-block;font:700 16px var(--f-body);text-decoration:none;background:var(--cream);color:var(--wine);border:2px solid var(--ink);border-radius:14px;padding:12px 20px;box-shadow:4px 4px 0 var(--orange);transition:transform .12s ease}
-.cta:hover{transform:translate(-1px,-1px)}
-
-/* mentoria */
-.ment{background:var(--wine);position:relative;overflow:hidden;isolation:isolate}
-.ment .bigstar{position:absolute;z-index:-1;fill:var(--wine-2)}
-.ment .wrap{padding-block:80px;display:grid;gap:56px}
-.ment-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
-.intro{display:grid;gap:14px}
-.intro h2{margin:0 0 6px}
-.pains{background:var(--ink);border-radius:var(--r);padding:26px 28px;display:grid;gap:14px}
-.pains b{font-size:20px;color:var(--cream)}
-.pains ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.pains li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;color:var(--cream-2);font-size:15.5px;line-height:1.45}
-.pains li::before{content:"★";color:var(--orange);font-size:13px}
-.ment-head h2{margin:0;font-size:clamp(34px,4.6vw,60px);color:var(--cream)}
-.ment-head p{margin:0;font-size:17px;color:var(--cream-2)}
-.lili{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;padding:26px 28px;border-radius:var(--r);background:var(--ink)}
-.lili .av{width:84px;height:84px;border-radius:50%;background:var(--wine);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:26px;color:var(--cream);border:3px solid var(--rose)}
-.lili p{margin:0;color:var(--cream-2);font-size:16px}
-.lili b{color:var(--cream)}
-.ment h3.sub{margin:0 0 18px;font-size:clamp(22px,2.6vw,30px);color:var(--cream)}
-.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.win{background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:6px;display:grid;grid-template-rows:auto 1fr;min-width:0;box-shadow:6px 6px 0 var(--ink)}
-.win .bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--rose);border-bottom:2px solid var(--ink)}
-.win .bar i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:block;background:var(--cream)}
-.win .bar i:first-child{background:var(--orange)}
-.win .bar span{margin-left:auto;font-family:var(--f-display);text-transform:uppercase;font-size:11px;font-weight:700;color:var(--ink);letter-spacing:.04em}
-.win .in{padding:18px 18px 20px;display:grid;gap:8px;align-content:start;border-right:12px solid var(--green)}
-.win .in b{font-family:var(--f-display);text-transform:uppercase;font-size:19px;line-height:1.1;color:var(--wine)}
-.win .in p{margin:0;font-size:15px;line-height:1.55}
-.incl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:start}
-.incl p.lead{margin:0;color:var(--cream-2);font-size:16px}
-.incl ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
-.incl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;color:var(--cream);font-size:15.5px;line-height:1.45}
-.incl li::before{content:"★";color:var(--orange);font-size:13px}
-.voice-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
-.voice-side{display:grid;gap:20px}
-.voices .win .in{border-right-color:var(--wine-2);gap:12px}
-.voices blockquote{margin:0;font-size:15px;line-height:1.6}
-.voices .big blockquote{font-size:16px}
-.voices cite{font-style:normal;font-family:var(--f-display);font-size:14px;font-weight:700;color:var(--wine)}
-.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
-.plan{background:var(--ink);border-radius:var(--r);padding:24px;display:grid;gap:10px;align-content:start;border:2px solid transparent}
-.plan.hl{border-color:var(--rose)}
-.plan small{font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.02em}
-.plan b{font-family:var(--f-display);font-size:36px;line-height:1;color:var(--cream)}
-.plan b span{font-size:16px;color:var(--muted-d)}
-.plan p{margin:0;color:var(--muted-d);font-size:14.5px}
-.plan p strong{color:var(--cream);font-weight:600}
-.join{display:grid;gap:16px;align-content:center;padding:24px;border-radius:var(--r);border:2px dashed rgba(217,154,148,.6)}
-.join p{margin:0;color:var(--cream-2);font-size:15.5px}
-.join .cta{justify-self:start}
-.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.faq div{display:grid;gap:6px;align-content:start}
-.faq b{color:var(--cream);font-weight:600}
-.faq p{margin:0;color:var(--muted-d);font-size:15px}
-
-/* contato */
-.contact{background:var(--ink);position:relative;overflow:hidden;isolation:isolate}
-.contact svg.bg{position:absolute;z-index:-1;fill:#2a2223}
-.contact .wrap{padding-block:80px;display:grid;gap:22px;justify-items:center;text-align:center}
-.contact h2{margin:0;font-size:clamp(44px,6.6vw,88px);color:var(--cream)}
-.contact p{margin:0;font-size:17px;max-width:44ch;color:var(--cream-2)}
-.pills{display:grid;gap:12px;width:min(440px,100%)}
-.pill{display:block;text-decoration:none;background:var(--cream);color:var(--wine);border-radius:14px;padding:12px 16px;font-family:var(--f-display);font-weight:700;font-size:17px;overflow-wrap:anywhere;box-shadow:4px 4px 0 var(--orange)}
-.pill small{display:block;font-family:var(--f-body);font-size:12px;font-weight:600;color:var(--muted-l);margin-top:2px}
-.addr{font-size:14px!important;color:var(--muted-d)!important;line-height:1.5}
-.addr b{color:var(--cream);font-weight:600}
-
-@media (max-width:980px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:860px){
-  .care-grid,.months,.faq{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:minmax(0,1fr)}
-  .stats div{border-left:0;padding-left:0}
-  .stats div+div{border-top:1px solid #352b2c}
-  .ment-head,.join-squad,.voice-grid,.incl{grid-template-columns:minmax(0,1fr)}
-  .price{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .join{grid-column:1/-1}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){
+  .links .wrap{grid-template-columns:1fr;gap:40px}
+  .logo{margin-bottom:40px}
+  .logo img{height:48px}
+  .hero .wrap{padding-bottom:56px}
+  .links{padding-block:48px 64px}
+  .sky .s1{width:64px!important;height:64px!important;top:22px!important;right:16px!important}
+  .sky .s2{display:none}
 }
-@media (max-width:620px){
-  .doors,.price,.incl ul{grid-template-columns:minmax(0,1fr)}
-  .top nav{gap:14px;font-size:14px}
-  .top nav a.hide-s{display:none}
-  .logo img{height:46px}
-  .lili{grid-template-columns:minmax(0,1fr)}
-  .stats div{padding:18px 14px}
-}
-@media (max-width:380px){ .grid{gap:12px} .c-txt h3{font-size:18px} }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .ticker .run{animation:none} .door,.cta{transition:none} }
-
-/* trabalhos (carrossel contínuo) */
-.works{display:grid;gap:18px;margin-top:28px}
-.works h3{margin:0;font-size:clamp(24px,3vw,36px);color:var(--wine)}
-.marquee{overflow:hidden;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-block:6px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.belt{display:flex;gap:18px;width:max-content;will-change:transform}
-.wk-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wk-nav{display:flex;gap:10px}
-.wk-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);color:var(--wine);font:700 20px/1 var(--f-body);cursor:pointer;box-shadow:3px 3px 0 var(--wine);display:grid;place-items:center}
-.wk-nav button:hover{background:var(--wine);color:var(--cream)}
-.wk-nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--wine)}
-.work{flex:0 0 210px;position:relative;aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;text-decoration:none;background:linear-gradient(170deg,#5a111a,#2a0204);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--wine);display:grid;place-items:center;isolation:isolate;transition:transform .15s ease}
-.work:hover{transform:translateY(-4px)}
-.work::before{content:"";position:absolute;z-index:-2;inset:auto -30% -20% auto;width:95%;aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%236a1a22' d='M50 3l13.8 30.4 33.2 3.6-24.7 22.4 6.9 32.6L50 75.6 20.8 92l6.9-32.6L3 37l33.2-3.6z'/%3E%3C/svg%3E") center/contain no-repeat}
-.work img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.work .play{width:50px;height:50px;border-radius:50%;background:rgba(247,244,239,.92);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.35)}
-.work .play::after{content:"";margin-left:4px;border-left:15px solid var(--wine);border-top:9px solid transparent;border-bottom:9px solid transparent}
-.work .brand{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;color:var(--wine);background:var(--cream);padding:4px 10px;border-radius:999px}
-@media (prefers-reduced-motion:reduce){ .work{transition:none} }
-
-/* quebras arredondadas entre seções */
-main.flow>section{padding-bottom:44px}
-main.flow>section.round{margin-top:-44px;border-radius:44px 44px 0 0;position:relative}
-@media (max-width:620px){ main.flow>section{padding-bottom:28px} main.flow>section.round{margin-top:-28px;border-radius:28px 28px 0 0} }
-
-/* fotos dos creators e capas dos trabalhos (pastas fotos/ e trabalhos/) */
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.photo:has(img) span{display:none}
-.work .who{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;color:var(--cream);background:rgba(19,16,17,.7);padding:4px 10px;border-radius:999px}
-.work .ini{position:absolute;font-family:var(--f-display);font-weight:700;font-size:44px;color:rgba(247,244,239,.18);top:18%}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="st" viewBox="0 0 100 100"><path d="M50 3l13.8 30.4 33.2 3.6-24.7 22.4 6.9 32.6L50 75.6 20.8 92l6.9-32.6L3 37l33.2-3.6z"/></symbol>
   <filter id="worn" x="-4%" y="-12%" width="108%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feGaussianBlur in="d" stdDeviation="1.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer></filter>
-  <filter id="worn-s" x="-4%" y="-14%" width="108%" height="128%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" result="d"/><feGaussianBlur in="d" stdDeviation=".8" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer></filter>
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l12.6 30.8 33.2 2.6-25.3 21.6 7.9 32.4L50 73.8 21.6 91.4l7.9-32.4L4.2 37.4l33.2-2.6z"/></symbol>
 </svg>
 
-<div class="ticker" aria-hidden="true"><div class="run" id="tick1"></div></div>
-
-<header class="top">
+<header class="hero">
+  <div class="sky" aria-hidden="true">
+    <svg class="s1" style="width:120px;height:120px;right:5%;top:14%;transform:rotate(14deg)"><use href="#star"/></svg>
+    <svg class="s2" style="width:52px;height:52px;right:13%;bottom:16%;transform:rotate(-10deg)"><use href="#star"/></svg>
+    <svg class="s3" style="width:30px;height:30px;right:4%;bottom:9%;transform:rotate(22deg)"><use href="#star"/></svg>
+  </div>
   <div class="wrap">
-    <a class="logo" href="#inicio"><img src="logo-h.png" alt="pasme lab" width="560" height="190"></a>
-    <nav aria-label="Seções">
-      <a href="#squad">Squad</a>
-      <a href="mentoria.html">Mentoria</a>
-      <a href="materiais.html">Materiais</a>
-      <a href="#contato" class="hide-s">Contato</a>
-    </nav>
+    <a class="logo" href="/" aria-label="Pasme! Lab"><img src="logo-h.png" alt="Pasme! Lab"></a>
+    <span class="kicker">Oi!</span>
+    <h1 class="disp worn">Estamos arrumando a casa por aqui! <em>:)</em></h1>
+    <p>Enquanto isso, que tal conhecer nossos produtos e serviços?</p>
   </div>
 </header>
 
-<main class="flow">
-<section class="hero" id="inicio">
-  <svg class="tex" style="width:620px;right:-160px;top:-140px;transform:rotate(16deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-  <svg class="tex" style="width:360px;right:24%;bottom:-220px;transform:rotate(-10deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-  <div class="sky" id="sky" aria-hidden="true"></div>
+<main class="links">
   <div class="wrap">
-    <h1 class="disp worn">Conteúdos que deixam <em>marca</em></h1>
-    <p class="lede">A Pasme! Lab faz mentoria e assessoria para creators dos mais diversos tamanhos. Nossa curadoria é feita de perto: acompanhamos cada perfil pelo nome e cuidamos de cada parceria do início ao fim.</p>
-    <div class="doors">
-      <a class="door" href="#squad"><small>Sou marca ou agência</small><b>Conhecer o squad</b></a>
-      <a class="door out" href="mentoria.html"><small>Sou creator</small><b>Quero mentoria</b></a>
-    </div>
+    <section class="group" aria-labelledby="t-servicos">
+      <h2 id="t-servicos" class="disp worn">Serviços</h2>
+      <ul>
+        <li><a class="card" href="https://forms.gle/cdpVRReNRZji2QPN8" target="_blank" rel="noopener"><div><strong>Mentoria pra creators</strong><span>Preencher a candidatura</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://forms.gle/qjYhGTfEyYrNDsnJ7" target="_blank" rel="noopener"><div><strong>Mentoria pra empreendedores</strong><span>Preencher a candidatura</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://forms.gle/R1fM4yFakay2e2xFA" target="_blank" rel="noopener"><div><strong>Consultoria</strong><span>Preencher o formulário</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://forms.gle/7QD6vMrQMJAM2TfS6" target="_blank" rel="noopener"><div><strong>Assessoria</strong><span>Preencher o formulário</span></div><p class="go" aria-hidden="true">→</p></a></li>
+      </ul>
+    </section>
+    <section class="group" aria-labelledby="t-produtos">
+      <h2 id="t-produtos" class="disp worn">Produtos</h2>
+      <ul>
+        <li><a class="card" href="https://chk.eduzz.com/89AXAQR80D" target="_blank" rel="noopener"><div><strong>Kit de planilhas PF e PJ</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://chk.eduzz.com/60E25Z1DW3" target="_blank" rel="noopener"><div><strong>Modelo de mídia kit pra creators</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://chk.eduzz.com/69K12GR3WO" target="_blank" rel="noopener"><div><strong>Manual de captação pra creators</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
+      </ul>
+    </section>
   </div>
-</section>
-
-<section class="care round" aria-labelledby="care-h">
-  <div class="wrap">
-    <h2 class="disp worn" id="care-h">Curadoria de pessoas, <em>feita por pessoas</em></h2>
-    <div class="care-grid">
-      <div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-        <b>Contato próximo com cada creator</b>
-        <p>Conhecemos o estilo, o ritmo e os valores de cada perfil. Antes de qualquer proposta, a prioridade é a qualidade do conteúdo.</p></div>
-      <div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-        <b>Busca pensada para a sua marca</b>
-        <p>Você conta o objetivo da campanha e nós fazemos a busca, dentro do squad e fora dele quando for preciso.</p></div>
-      <div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-        <b>Cuidado do início ao fim</b>
-        <p>Do briefing ao relatório final, acompanhamos roteiro, aprovação e publicação, com conversa direta durante toda a campanha.</p></div>
-    </div>
-    <dl class="stats" id="stats"></dl>
-  </div>
-</section>
-
-<section class="squad round" id="squad" aria-labelledby="squad-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="disp worn" id="squad-h">Conheça o squad</h2>
-      <p>Creators com comunidades reais, em nichos diferentes. Filtre pelo universo que conversa com a sua marca.</p>
-    </div>
-    <div class="chips" id="vert" role="group" aria-label="Filtrar por nicho"></div>
-    <div class="grid" id="grid"></div>
-
-    <div class="works" aria-labelledby="works-h">
-      <div class="wk-head">
-        <h3 class="disp worn-s" id="works-h">Alguns trabalhos</h3>
-        <div class="wk-nav">
-          <button type="button" data-dir="prev" aria-label="Vídeo anterior">←</button>
-          <button type="button" data-dir="next" aria-label="Próximo vídeo">→</button>
-        </div>
-      </div>
-      <div class="marquee"><div class="belt" id="belt"></div></div>
-    </div>
-
-    <div class="join-squad" id="entrar">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-      <h3 class="disp worn-s">Quer fazer parte do squad?</h3>
-      <div>
-        <p>Preencha o formulário, vamos analisar tudo com carinho! Fazendo sentido para os dois lados, entramos em contato.</p>
-        <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSf-SpegkSGuqbJDJcvY7ngm5iqW-mK-x7atNDJgGqES0yc-Hw/viewform" target="_blank" rel="noopener">Quero entrar no squad ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact round" id="contato" aria-labelledby="ct-h">
-  <svg class="bg" style="width:300px;left:-60px;top:20px;transform:rotate(-12deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-  <svg class="bg" style="width:240px;right:-40px;top:-30px;transform:rotate(18deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-  <svg class="bg" style="width:280px;right:6%;bottom:-120px;transform:rotate(-6deg)" viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg>
-  <div class="wrap">
-    <h2 class="disp worn" id="ct-h">Contato</h2>
-    <p>Alguém do squad chamou a sua atenção? Ficou com alguma dúvida?</p>
-    <div class="pills">
-      <span class="pill">contato@pasmelab.com.br<small>E-mail</small></span>
-      <a class="pill num" href="https://wa.me/5551994376804" target="_blank" rel="noopener">(51) 99437-6804<small>WhatsApp ↗</small></a>
-      <a class="pill" href="https://www.instagram.com/pasme.lab/" target="_blank" rel="noopener">@pasme.lab<small>Instagram ↗</small></a>
-    </div>
-    <p class="addr"><b>Pasme! Lab</b><br>Avenida Carlos Gomes, 700, sala 606 · Boa Vista · Porto Alegre/RS</p>
-  </div>
-</section>
 </main>
 
-<script>
-const SQUAD = [
- {nome:'Brian',h:'briangordock',vert:['Música e cultura pop','Experiências'],nicho:'Música, cultura pop, experiências',ig:{seg:154998,views:5937000,alc:1900000},tt:{seg:105158,views:2600000,url:'https://www.tiktok.com/@briangordock'},yt:{seg:1245,url:'https://www.youtube.com/@briangordock'}},
- {nome:'Edson',h:'edsonlifts',vert:['Saúde e fitness','Comportamento e vida adulta'],nicho:'Medicina, comportamento e vida adulta, fitness, saúde',ig:{seg:123009,views:1839021,alc:1106353},tt:{seg:27600,views:93374,url:'https://www.tiktok.com/@edsonlifts'},yt:{url:'https://www.youtube.com/@edsonlifts'}},
- {nome:'Giulianna',h:'giuliannafiorini',vert:['Comportamento e vida adulta','Autoconhecimento'],nicho:'Comportamento, vida adulta, autoconhecimento, desenvolvimento pessoal',ig:{seg:16779,views:1194495,alc:630738},tt:{seg:55700,views:73277,url:'https://www.tiktok.com/@giuliannafiorini'}},
- {nome:'Lili',h:'soturno',vert:['Comportamento e vida adulta','Autoconhecimento'],nicho:'Comportamento, vida adulta, autoconhecimento, desenvolvimento pessoal',ig:{seg:45539,views:1016697,alc:653440},tt:{seg:25400,views:28180,url:'https://www.tiktok.com/@ssoturno'},yt:{url:'https://www.youtube.com/@eissoeuacho'}},
- {nome:'João Victor',h:'jv.alvarenga',vert:['Gastronomia'],nicho:'Gastronomia',ig:{seg:50627,views:737909,alc:556382},tt:{seg:52200,views:210424,url:'https://www.tiktok.com/@joao.emcasa'}},
- {nome:'Rodrigo',h:'watch.zero.doze',vert:['Relojoaria e lifestyle'],nicho:'Relojoaria, lifestyle',ig:{seg:12695,views:168344,alc:130269},yt:{url:'https://www.youtube.com/@watchclub012'}},
- {nome:'Bruna',h:'tinkerbru',vert:['Beleza e moda','Música e cultura pop','Experiências'],nicho:'Beleza, moda, cultura pop, experiências, reviews',ig:{seg:5684,views:80419,alc:61748},tt:{seg:437,views:17062,url:'https://www.tiktok.com/@tinkerbru'}},
- {nome:'Tony',h:'tonybuere',vert:['Gastronomia'],nicho:'Gastronomia',ig:{seg:15169,views:80298,alc:48347},tt:{seg:5280,views:5536,url:'https://www.tiktok.com/@ttonybuere'}},
- {nome:'Neto',h:'mastellaneto',vert:['Gastronomia'],nicho:'Gastronomia',ig:{seg:4176,views:53896,alc:33721}},
- {nome:'Maria',h:'_mariakreutz',vert:['Casa e decoração','Beleza e moda'],nicho:'Casa, design, decoração, beleza, moda',ig:{seg:24281,views:49305,alc:39056},tt:{seg:4762,views:17744,url:'https://www.tiktok.com/@_mariakreutz'}},
- {nome:'Samuel',h:'samuelxz99',vert:['Música e cultura pop'],nicho:'Música, cultura pop',ig:{seg:26635,views:11422,alc:4604},tt:{url:'https://www.tiktok.com/@samuelxz99'},yt:{url:'https://www.youtube.com/@samuelxz99'}},
- {nome:'Mariana',h:'bymarijusto',vert:['Produtividade e organização','Comportamento e vida adulta'],nicho:'Produtividade, organização, vida adulta, comportamento',ig:{seg:1007,views:16458,alc:7367},tt:{seg:3513,url:'https://www.tiktok.com/@bymarijusto'}},
- {nome:'Bianca',h:'biancabatochi_',vert:['Saúde e fitness','Maternidade','Comportamento e vida adulta'],nicho:'Emagrecimento, maternidade, vida adulta',ig:{seg:12800}}
-];
-// marcas com quem os creators do squad já fizeram parceria (sem repetir)
-const MARCAS = ['Warner Music','Knotfest','Lollapalooza','30e','Liberation','Bangers Open Air','Brutal Kill','Relva','Reigning Phoenix Music','Tenside','Groover','Playnest','The Town','Growth','Medcof','Dola','Hunter Esportes','Heavyy Sports','Western Union','Wildcat','Marley Spoon','Garnier',"McDonald's",'Mercado Livre','Óticas Carol','Dani Burle','Toki','Ovum','Veroo','Sape','Urban','Sheglam','Havaianas','Shopping João Pessoa','Reversa','Kamaleão','Teatro do Bourbon Country','LOOF','EMS','Castelo Alimentos','Shopee','Gallo','Liv Up','Da Terrinha','Happy Eggs','Mantiqueira','Benza','Baggio Café','Kibe do Hassib','Bombay','Onda Eco','Outback','IGA Blumenau','Nutty Bavarian','VidaLeo','Verde Garden','Insider','Karsten','Hoomy','Éntona Decor','Aromas da Serra','Sociedade Canina','Italínea','Chez Malu Canedo','Construbel',"Hellmann's",'Chico Rei','Cinesystem','Transtore','Festival de Cinema de Gramado','Unisinos','Spoiler Bar','K-Beat'];
-// etiqueta de uma palavra em cima da foto
-const TAG = {briangordock:'Música & cultura',edsonlifts:'Saúde & ciência',giuliannafiorini:'Autoconhecimento & relacionamentos',soturno:'Autoconhecimento & relacionamentos','jv.alvarenga':'Gastronomia & culinária',mastellaneto:'Gastronomia & culinária',tonybuere:'Gastronomia & culinária','watch.zero.doze':'Relojoaria & lifestyle',biancabatochi_:'Emagrecimento & maternidade',tinkerbru:'Moda & cultura pop',_mariakreutz:'Casa & decoração',samuelxz99:'Música & cultura pop',bymarijusto:'Produtividade & organização'};
-// lifestyle: rotina, experiências e estilo de vida aparecem no conteúdo
-['watch.zero.doze','tinkerbru','tonybuere','biancabatochi_','bymarijusto'].forEach(h => SQUAD.find(c=>c.h===h).vert.push('Lifestyle'));
-SQUAD.find(c=>c.h==='watch.zero.doze').vert = ['Relojoaria','Lifestyle'];
-const VERTS = ['Comportamento e vida adulta','Autoconhecimento','Lifestyle','Música e cultura pop','Experiências','Gastronomia','Beleza e moda','Casa e decoração','Saúde e fitness','Maternidade','Produtividade e organização','Relojoaria'];
+<footer>
+  <div class="wrap">
+    <span>Pasme! Lab · laboratório de criação de conteúdo</span>
+    <span>pasmelab.com.br</span>
+  </div>
+</footer>
 
-const fmt = n => n>=1e6 ? (n/1e6).toFixed(1).replace('.',',').replace(',0','')+' mi' : n>=1e3 ? Math.round(n/1e3)+' mil' : String(n);
-const floorTo = (n,step) => Math.floor(n/step)*step;
-const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-const ini = n => n.split(' ').map(p=>p[0]).join('').slice(0,2);
-
-// letreiros e céu
-const tk = w => Array.from({length:16},()=>`<span>${w}</span>`).join('');
-document.getElementById('tick1').innerHTML = tk('@pasme.lab')+tk('@pasme.lab');
-document.getElementById('sky').innerHTML = [[4,14,20],[14,72,14],[34,10,12],[9,90,16],[46,86,12],[58,22,10],[66,64,16],[82,84,12],[90,52,18],[74,8,12]]
-  .map(([x,y,s],i)=>`<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;width:${s}px;transform:rotate(${(i*23)%40-20}deg)"><use href="#st"/></svg>`).join('');
-
-// números do squad (arredondados para baixo)
-(function(){
-  const v = SQUAD.reduce((t,c)=>t+(c.ig?.views||0)+(c.tt?.views||0),0);
-  const m = new Set(MARCAS).size;
-  document.getElementById('stats').innerHTML = [
-    ['+'+Math.floor(v/1e6)+' mi','visualizações nos últimos 30 dias'],
-    ['+'+Math.floor(SQUAD.reduce((t,c)=>t+(c.ig?.alc||0),0)/1e6)+' mi','contas alcançadas no mesmo período'],
-    ['+'+Math.floor(m/10)*10,'marcas já fizeram parceria com creators do squad']
-  ].map(([n,t])=>`<div><dt>${t}</dt><dd>${n}</dd></div>`).join('');
-})();
-
-let vert = '';
-const vertEl = document.getElementById('vert');
-vertEl.innerHTML = [['','Todos'],...VERTS.map(v=>[v,v])]
-  .map(([v,l])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${v===''}">${esc(l)}</button>`).join('');
-vertEl.addEventListener('click', e=>{
-  const b = e.target.closest('.chip'); if(!b) return;
-  vert = b.dataset.v;
-  vertEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b));
-  render();
-});
-
-const NETS = [['ig','Instagram'],['tt','TikTok'],['yt','YouTube']];
-function figs(c,n){
-  const d = c[n];
-  const link = n==='ig' ? `https://www.instagram.com/${c.h}/` : d.url;
-  const label = {ig:'Instagram',tt:'TikTok',yt:'YouTube'}[n];
-  const ver = link ? `<a class="ver" href="${esc(link)}" target="_blank" rel="noopener">Ver ${label} ↗</a>` : '';
-  return (d.seg ? `<div><b class="num">${fmt(d.seg)}</b> <span>${n==='yt'?'inscritos':'seguidores'}</span></div>` : '')
-    + (d.views ? `<div><b class="num">${fmt(d.views)}</b> <span>views/mês</span></div>` : '')
-    + (d.alc ? `<div><b class="num">${fmt(d.alc)}</b> <span>contas alcançadas/mês</span></div>` : '')
-    + ver;
-}
-function card(c){
-  const nets = NETS.filter(([k])=>c[k]);
-  return `<article class="card" data-h="${esc(c.h)}">
-    <div class="photo"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#st"/></svg><img src="fotos/${esc(c.h)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()"><span>${ini(c.nome)}</span><em class="niche" style="font-style:normal" title="${esc(c.nicho)}">${esc(TAG[c.h]||c.nicho)}</em></div>
-    <div class="c-txt">
-      <h3 class="disp">${esc(c.nome)}</h3>
-      <a href="https://www.instagram.com/${esc(c.h)}/" target="_blank" rel="noopener">@${esc(c.h)}</a>
-    </div>
-    <div class="c-meta">
-      <div class="nets" role="group" aria-label="Redes de ${esc(c.nome)}">${nets.map(([k,l],i)=>`<button type="button" data-net="${k}" aria-pressed="${i===0}">${l}</button>`).join('')}</div>
-      <div class="figs" aria-live="polite">${figs(c,nets[0][0])}</div>
-    </div>
-  </article>`;
-}
-function render(){
-  const list = SQUAD.filter(c=>!vert || c.vert.includes(vert)).sort((a,b)=>((b.ig?.views||0)+(b.tt?.views||0))-((a.ig?.views||0)+(a.tt?.views||0)));
-  document.getElementById('grid').innerHTML = list.length ? list.map(card).join('') : `<p class="empty">Nenhum creator nesse nicho ainda. Fale com a gente que fazemos a busca.</p>`;
-}
-document.getElementById('grid').addEventListener('click',e=>{
-  const b = e.target.closest('.nets button'); if(!b) return;
-  const card = b.closest('.card'), c = SQUAD.find(x=>x.h===card.dataset.h);
-  card.querySelectorAll('.nets button').forEach(x=>x.setAttribute('aria-pressed', x===b));
-  card.querySelector('.figs').innerHTML = figs(c,b.dataset.net);
-});
-render();
-
-// trabalhos (publis dos creators do squad)
-const TH = 'https://idso1zvb6xfn.compat.objectstorage.sa-saopaulo-1.oraclecloud.com/metrics-thumbnails/';
-// curadoria da Lili. capa: arquivo trabalhos/<codigo>.jpg (o código é o trecho do link depois de /p/ ou /reel/); sem arquivo, usa img ou um fundo neutro
-const IG = 'https://www.instagram.com/p/';
-const WORKS = [
- {brand:'30e',h:'briangordock',url:'https://www.instagram.com/briangordock/reel/DSBLV_uEp-i/',img:'https://gordock.com.br/_next/static/immutable/media/work-limpbizkit.11vssrj4bdh06.png'},
- {h:'soturno',url:IG+'DfTHt3TPwll/'},
- {brand:'Éntona Decor',h:'_mariakreutz',url:IG+'DfIY6qVTXWM/',img:TH+'media/instagram/post/reel/20261030/6ae6129e61eee4d0b6eb6173.jpg'},
- {brand:'Shopping João Pessoa',h:'tinkerbru',url:IG+'DedO_-KsG96/',img:TH+'reel/20261013/6ad918a561eee4d0b65bfb74.jpg'},
- {h:'mastellaneto',url:IG+'DdkE2IIB4eq/'},
- {h:'jv.alvarenga',url:IG+'DbTPZaSxFUO/'},
- {h:'tonybuere',url:IG+'DfnZb_HROBl/'},
- {brand:'Lollapalooza',h:'briangordock',url:'https://www.tiktok.com/@briangordock/video/7609004290752990471',img:'https://gordock.com.br/_next/static/immutable/media/work-deftones.3j0tignetjswr.png'},
- {h:'watch.zero.doze',url:IG+'De-TiBuBr87/'},
- {h:'samuelxz99',url:IG+'DbbsYykpkW3/'},
- {h:'biancabatochi_',url:IG+'DesOXU_Bax6/'},
- {h:'soturno',url:IG+'DbtCoYcvx3u/'},
- {h:'_mariakreutz',url:IG+'DesIiE6zYT9/'},
- {h:'tinkerbru',url:IG+'DfWDz1zujbv/'},
- {h:'edsonlifts',url:IG+'DVFTxWTDVOO/'}
-];
-const code = u => (u.match(/\/(?:p|reel|video)\/([^/?]+)/)||[])[1] || '';
-const nameOf = h => (SQUAD.find(c=>c.h===h)||{nome:h}).nome;
-const workHTML = (w,dup) => {
-  const cover = `trabalhos/${code(w.url)}.jpg`;
-  const fb = w.img ? `this.onerror=function(){this.remove()};this.src='${esc(w.img)}'` : 'this.remove()';
-  return `<a class="work" href="${esc(w.url)}" target="_blank" rel="noopener"${dup?' aria-hidden="true" tabindex="-1"':''} aria-label="${esc(w.brand?w.brand+', ':'')}vídeo de @${esc(w.h)}">`
-   + `<span class="ini" aria-hidden="true">${esc(ini(nameOf(w.h)))}</span>`
-   + `<img src="${esc(cover)}" alt="" loading="lazy" decoding="async" onerror="${fb}">`
-   + `<span class="play" aria-hidden="true"></span><span class="who">@${esc(w.h)}</span></a>`;
-};
-const belt = document.getElementById('belt');
-belt.innerHTML = WORKS.map(w=>workHTML(w,false)).join('') + WORKS.map(w=>workHTML(w,true)).join('');
-// carrossel: anda sozinho, para com o mouse em cima, e as setas avançam/voltam um vídeo
-(function(){
-  const box = belt.parentElement, SPEED = 38; // px por segundo
-  let x = 0, target = null, paused = false, last = performance.now();
-  const step = () => belt.firstElementChild.getBoundingClientRect().width + 18;
-  const half = () => belt.scrollWidth / 2;
-  const wrap = v => { const h = half(); return ((v % h) + h) % h; };
-  function tick(now){
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (target !== null) {
-      const d = target - x; x += d * Math.min(1, dt * 9);
-      if (Math.abs(d) < 0.5) { x = target; target = null; }
-    } else if (!paused) x += SPEED * dt;
-    const h = half(); if (x >= h) { x -= h; if (target !== null) target -= h; } else if (x < 0) { x += h; if (target !== null) target += h; }
-    belt.style.transform = `translateX(${-x}px)`;
-    requestAnimationFrame(tick);
-  }
-  box.addEventListener('mouseenter', () => paused = true);
-  box.addEventListener('mouseleave', () => paused = false);
-  document.querySelectorAll('.wk-nav button').forEach(b => b.addEventListener('click', () => {
-    const s = step(), base = target !== null ? target : x;
-    target = Math.round((base + (b.dataset.dir === 'next' ? s : -s)) / s) * s;
-  }));
-  requestAnimationFrame(tick);
-})();
-</script>
-
-</body></html>
+</body>
+</html>
