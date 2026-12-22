@@ -5,124 +5,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pasme! Lab</title>
 <meta name="description" content="Pasme! Lab: laboratório de criação de conteúdo. Mentorias, consultoria, assessoria e materiais pra creators e empreendedores.">
-<meta name="theme-color" content="#460407">
-<link rel="icon" href="logo-h.png">
+<meta name="theme-color" content="#460406">
+<link rel="icon" href="estrela.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,500..700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#131011;
-  --wine:#460407;
-  --wine-2:#5a111a;
-  --wine-3:#2e0204;
-  --cream:#f7f4ef;
-  --cream-2:#ece4d9;
-  --orange:#f39330;
-  --rose:#d99a94;
-  --muted-d:#c9b8b4;
-  --muted-l:#6b4c48;
-  --line-l:#dccfc2;
-  --f-display:"Fredoka","Arial Rounded MT Bold",system-ui,sans-serif;
-  --f-body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body{background:#F7F4EF;color:#460406;font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:10px}
-.wrap{width:100%;max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.disp{font-family:var(--f-display);font-weight:700;font-stretch:112%;text-transform:uppercase;letter-spacing:.01em;line-height:1}
-.worn{filter:url(#worn)}
-
-/* abertura */
-.hero{position:relative;overflow:hidden;background:var(--wine);color:var(--cream);isolation:isolate}
-.sky{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.sky svg{position:absolute;fill:var(--rose);opacity:.28}
-.hero .wrap{padding-top:max(28px,env(safe-area-inset-top,0px));padding-bottom:72px}
-.logo{display:inline-block;line-height:0;margin-bottom:56px}
-.logo img{height:60px;width:auto}
-.kicker{display:block;font-weight:600;font-size:17px;color:var(--orange);margin:0 0 14px}
-.hero h1{margin:0;font-size:clamp(40px,7.4vw,92px);max-width:14ch;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--orange);white-space:nowrap}
-.hero p{margin:24px 0 0;font-size:clamp(17px,2.2vw,21px);color:var(--muted-d);max-width:34ch}
-
-/* links */
-.links{padding-block:64px 80px;flex:1}
-.links .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.group h2{margin:0 0 20px;font-size:28px;color:var(--wine)}
-.group ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:#fff;border:1.5px solid var(--line-l);border-radius:18px;text-decoration:none;transition:border-color .15s,transform .15s}
-.card:hover{border-color:var(--orange);transform:translateY(-2px)}
-.card strong{display:block;font-weight:600;font-size:17px;line-height:1.3;color:var(--ink)}
-.card span{display:block;font-size:14px;color:var(--muted-l);margin-top:2px}
-.card .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--wine-3);font-weight:700;font-size:18px;margin:0}
-
-/* rodapé */
-footer{background:var(--ink);color:var(--muted-d);font-size:14px}
+:focus-visible{outline:3px solid #F49332;outline-offset:3px;border-radius:12px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hero{position:relative;overflow:hidden;background:#460406;color:#F7F4EF}
+.hero .wrap{position:relative;padding-top:max(32px,env(safe-area-inset-top,0px));padding-bottom:80px}
+.logo{display:block;width:180px;height:auto;margin-bottom:64px}
+.star{position:absolute;right:-40px;bottom:-60px;width:340px;height:auto;opacity:.9;transform:rotate(12deg);pointer-events:none}
+.kicker{display:block;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#F49332;margin:0 0 16px}
+h1{margin:0;font-size:clamp(40px,7vw,84px);line-height:1;font-weight:800;letter-spacing:-.04em;max-width:13ch;text-wrap:balance}
+h1 em{font-style:normal;color:#CC81E4}
+.hero p{margin:24px 0 0;font-size:clamp(18px,2.2vw,22px);max-width:32ch;color:#EADFE3}
+.links{padding-block:72px 88px;flex:1}
+.links .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+section{min-width:0}
+h2{margin:0 0 20px;font-size:32px;font-weight:800;letter-spacing:-.03em}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:#fff;border:1.5px solid rgba(70,4,6,.15);border-radius:22px;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#F49332;transform:translateY(-2px)}
+.card strong{display:block;font-weight:700;font-size:18px;line-height:1.3}
+.card span{display:block;font-size:14px;color:#7F383E;margin-top:2px}
+.card .go{flex:none;margin:0;font-size:18px;color:#280634;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F49332;color:#280634;font-weight:700;font-size:18px}
+footer{background:#280634;color:#EADFE3;font-size:14px}
 footer .wrap{padding-block:22px;padding-bottom:max(22px,env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-@media (max-width:760px){
-  .links .wrap{grid-template-columns:1fr;gap:40px}
-  .logo{margin-bottom:40px}
-  .logo img{height:48px}
-  .hero .wrap{padding-bottom:56px}
-  .links{padding-block:48px 64px}
-  .sky .s1{width:64px!important;height:64px!important;top:22px!important;right:16px!important}
-  .sky .s2{display:none}
-}
+footer a{text-decoration:none}
+@media (max-width:760px){.links .wrap{grid-template-columns:minmax(0,1fr);gap:40px}.logo{width:140px;margin-bottom:44px}.star{width:180px;right:-30px;bottom:-40px}.hero .wrap{padding-bottom:64px}.links{padding-block:48px 64px}}
 @media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="worn" x="-4%" y="-12%" width="108%" height="124%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" result="d"/><feGaussianBlur in="d" stdDeviation="1.4" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="6" intercept="-2.5"/></feComponentTransfer></filter>
-  <symbol id="star" viewBox="0 0 100 100"><path d="M50 4l12.6 30.8 33.2 2.6-25.3 21.6 7.9 32.4L50 73.8 21.6 91.4l7.9-32.4L4.2 37.4l33.2-2.6z"/></symbol>
-</svg>
-
 <header class="hero">
-  <div class="sky" aria-hidden="true">
-    <svg class="s1" style="width:120px;height:120px;right:5%;top:14%;transform:rotate(14deg)"><use href="#star"/></svg>
-    <svg class="s2" style="width:52px;height:52px;right:13%;bottom:16%;transform:rotate(-10deg)"><use href="#star"/></svg>
-    <svg class="s3" style="width:30px;height:30px;right:4%;bottom:9%;transform:rotate(22deg)"><use href="#star"/></svg>
-  </div>
+  <img class="star" src="estrela.png" alt="" aria-hidden="true">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Pasme! Lab"><img src="logo-h.png" alt="Pasme! Lab"></a>
+    <img class="logo" src="logo.png" alt="Pasme! Lab">
     <span class="kicker">Oi!</span>
-    <h1 class="disp worn">Estamos arrumando a casa por aqui! <em>:)</em></h1>
+    <h1>Estamos arrumando a casa <em>por aqui! :)</em></h1>
     <p>Enquanto isso, que tal conhecer nossos produtos e serviços?</p>
   </div>
 </header>
-
 <main class="links">
   <div class="wrap">
-    <section class="group" aria-labelledby="t-servicos">
-      <h2 id="t-servicos" class="disp worn">Serviços</h2>
+    <section aria-labelledby="t-servicos">
+      <h2 id="t-servicos">Serviços</h2>
       <ul>
-        <li><a class="card" href="https://forms.gle/cdpVRReNRZji2QPN8" target="_blank" rel="noopener"><div><strong>Mentoria pra creators</strong><span>Preencher a candidatura</span></div><p class="go" aria-hidden="true">→</p></a></li>
-        <li><a class="card" href="https://forms.gle/qjYhGTfEyYrNDsnJ7" target="_blank" rel="noopener"><div><strong>Mentoria pra empreendedores</strong><span>Preencher a candidatura</span></div><p class="go" aria-hidden="true">→</p></a></li>
-        <li><a class="card" href="https://forms.gle/R1fM4yFakay2e2xFA" target="_blank" rel="noopener"><div><strong>Consultoria</strong><span>Preencher o formulário</span></div><p class="go" aria-hidden="true">→</p></a></li>
-        <li><a class="card" href="https://forms.gle/7QD6vMrQMJAM2TfS6" target="_blank" rel="noopener"><div><strong>Assessoria</strong><span>Preencher o formulário</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://forms.gle/cdpVRReNRZji2QPN8" target="_blank" rel="noopener"><div><strong>Mentoria pra creators</strong><span>Preencher a candidatura</span></div><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="card" href="https://forms.gle/qjYhGTfEyYrNDsnJ7" target="_blank" rel="noopener"><div><strong>Mentoria pra empreendedores</strong><span>Preencher a candidatura</span></div><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="card" href="https://forms.gle/R1fM4yFakay2e2xFA" target="_blank" rel="noopener"><div><strong>Consultoria</strong><span>Preencher o formulário</span></div><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="card" href="https://forms.gle/7QD6vMrQMJAM2TfS6" target="_blank" rel="noopener"><div><strong>Assessoria</strong><span>Preencher o formulário</span></div><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
     </section>
-    <section class="group" aria-labelledby="t-produtos">
-      <h2 id="t-produtos" class="disp worn">Produtos</h2>
+    <section aria-labelledby="t-produtos">
+      <h2 id="t-produtos">Produtos</h2>
       <ul>
-        <li><a class="card" href="https://chk.eduzz.com/89AXAQR80D" target="_blank" rel="noopener"><div><strong>Kit de planilhas PF e PJ</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
-        <li><a class="card" href="https://chk.eduzz.com/60E25Z1DW3" target="_blank" rel="noopener"><div><strong>Modelo de mídia kit pra creators</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
-        <li><a class="card" href="https://chk.eduzz.com/69K12GR3WO" target="_blank" rel="noopener"><div><strong>Manual de captação pra creators</strong><span>Comprar na Eduzz</span></div><p class="go" aria-hidden="true">→</p></a></li>
+        <li><a class="card" href="https://chk.eduzz.com/89AXAQR80D" target="_blank" rel="noopener"><div><strong>Kit de planilhas PF e PJ</strong><span>Comprar na Eduzz</span></div><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="card" href="https://chk.eduzz.com/60E25Z1DW3" target="_blank" rel="noopener"><div><strong>Modelo de mídia kit pra creators</strong><span>Comprar na Eduzz</span></div><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="card" href="https://chk.eduzz.com/69K12GR3WO" target="_blank" rel="noopener"><div><strong>Manual de captação pra creators</strong><span>Comprar na Eduzz</span></div><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
     </section>
   </div>
 </main>
-
 <footer>
   <div class="wrap">
     <span>Pasme! Lab · laboratório de criação de conteúdo</span>
-    <span>pasmelab.com.br</span>
+    <span><a href="mailto:contato@pasmelab.com.br">contato@pasmelab.com.br</a> · <a href="https://www.instagram.com/pasme.lab/" target="_blank" rel="noopener">@pasme.lab</a></span>
   </div>
 </footer>
-
 </body>
 </html>
